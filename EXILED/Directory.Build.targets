@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Target Name="PreferServerMscorlib" AfterTargets="ResolveAssemblyReferences"
+            Condition="'$(TargetFramework)' == 'net48' And '$(EXILED_REFERENCES)' != '' And Exists('$(EXILED_REFERENCES)/mscorlib.dll')">
+        <ItemGroup>
+            <ReferencePath Remove="@(ReferencePath->WithMetadataValue('Filename', 'mscorlib'))" />
+            <ReferencePath Include="$(EXILED_REFERENCES)/mscorlib.dll">
+                <Private>false</Private>
+                <ReferenceSourceTarget>ResolveAssemblyReference</ReferenceSourceTarget>
+            </ReferencePath>
+        </ItemGroup>
+    </Target>
+</Project>
